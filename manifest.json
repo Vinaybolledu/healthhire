@@ -1,0 +1,16 @@
+{
+  "id": "capexempt-health",
+  "name": "CapExempt Health",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "description": "CapExempt Health: for F-1/OPT students seeking US healthcare jobs. H-1B cap-exempt leads, healthcare job-post warnings, credential gaps and an OPT clock, all computed locally",
+  "hooks": [
+    "ingest"
+  ],
+  "requiredEnv": [],
+  "allowedHosts": [],
+  "entry": "index.mjs",
+  "skill": "skill.md",
+  "humanInTheLoop": true,
+  "homepage": "https://github.com/YOUR-GITHUB-USER/career-ops-plugin-capexempt-health"
+}
