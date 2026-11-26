@@ -1,0 +1,45 @@
+{
+  "name": "healthhire",
+  "version": "0.3.0",
+  "description": "Free, open-source job-search copilot for healthcare students and new grads: job-post checks, credential gaps, fit ranking, and visa tools for F-1 / OPT students. Runs locally.",
+  "type": "module",
+  "bin": {
+    "healthhire": "bin/healthhire.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "index.mjs",
+    "check.mjs",
+    "manifest.json",
+    "skill.md",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "examples/"
+  ],
+  "scripts": {
+    "test": "node test/healthcare.test.mjs && node test/standalone.test.mjs && node test/smoke.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "healthcare",
+    "jobs",
+    "job-search",
+    "health-informatics",
+    "nursing",
+    "clinical-research",
+    "international-students",
+    "opt",
+    "h1b"
+  ],
+  "author": "Vinay Prasad Bolledu",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Vinaybolledu/healthhire.git"
+  },
+  "homepage": "https://github.com/Vinaybolledu/healthhire"
+}

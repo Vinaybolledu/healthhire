@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.3.0 (2026-11-26)
+- **Standalone:** new `healthhire` command; no other tools needed. Install with `npm install -g github:Vinaybolledu/healthhire`.
+- `setup` saves your resume path and optional OPT details to `~/.healthhire/config.json`.
+- `check` (file or pasted job post), `jobs` (rank a CSV, `--out ranked.csv`), `company`, `opt`, `config`.
+- Reads Word `.docx` resumes as well as `.txt` / `.md`.
+- New 0–100 fit score with reasons, including title seniority for new grads.
+- Visa details only show when you say you need sponsorship (or pass `--visa`).
+- career-ops plugin mode still works the same.
+
 ## 0.2.0 (2026-11-26)
 - Renamed to **HealthHire** (was CapExempt Health; plugin id `healthhire`, was `capexempt-health`).
 - Repositioned for all healthcare students and new grads; visa tools are now one feature among several.
