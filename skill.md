@@ -1,10 +1,10 @@
 ---
-name: career-ops-plugin-capexempt-health
-description: Adds H-1B cap-exempt leads, healthcare job-post warnings, credential gaps and the OPT clock to evaluations of US healthcare roles for F-1 / OPT candidates.
+name: healthhire
+description: Adds healthcare job-post checks, credential gaps and employer insight (plus H-1B cap-exempt leads and an OPT clock for F-1 / OPT candidates) to evaluations of US healthcare roles.
 license: MIT
 ---
 
-# capexempt-health
+# healthhire
 
 Use this plugin during `oferta` / `pipeline` evaluations of **US healthcare roles** (hospitals, academic medical centers,
 health systems, health centers, insurers, health IT, clinical research) when `config/profile.yml` says the candidate
@@ -20,10 +20,10 @@ Pass the employer name exactly as it appears in the posting, as one quoted argum
 (the archived JD under `jds/`). Never build these into a larger shell string.
 
 ```bash
-node plugins.local/capexempt-health/check.mjs job --company "<employer>" --jd "<path to saved posting>" --json
-node plugins.local/capexempt-health/check.mjs company "<employer>" --json     # no posting saved yet
-node plugins.local/capexempt-health/check.mjs pipeline                        # rank pending jobs by cap-exempt lead
-node plugins.local/capexempt-health/check.mjs opt                             # the candidate's OPT clock
+node plugins.local/healthhire/check.mjs job --company "<employer>" --jd "<path to saved posting>" --json
+node plugins.local/healthhire/check.mjs company "<employer>" --json     # no posting saved yet
+node plugins.local/healthhire/check.mjs pipeline                        # rank pending jobs by cap-exempt lead
+node plugins.local/healthhire/check.mjs opt                             # the candidate's OPT clock
 ```
 
 If the CLI exits non-zero, treat the check as inconclusive and continue the evaluation without it.
@@ -45,10 +45,10 @@ Add a short "US healthcare / visa" note to the work-authorization block:
 Combine with the `h1b-sponsor` plugin when it is enabled: cap-exempt (this plugin) and DOL filing history
 (`h1b-sponsor`) answer different questions. Report both, and don't merge their numbers.
 
-## Settings (config/plugins.yml → plugins.capexempt-health.settings)
+## Settings (config/plugins.yml → plugins.healthhire.settings)
 ```yaml
 plugins:
-  capexempt-health:
+  healthhire:
     enabled: true
     settings:
       opt_start: "2026-06-01"            # YYYY-MM-DD, from the EAD card

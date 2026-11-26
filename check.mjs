@@ -1,11 +1,11 @@
 #!/usr/bin/env node
-// capexempt-health: cap-exempt lead, healthcare JD signals, credential gaps, and the OPT clock.
+// healthhire: cap-exempt lead, healthcare JD signals, credential gaps, and the OPT clock.
 // Everything runs locally. Nothing is sent anywhere.
 //
-//   node plugins.local/capexempt-health/check.mjs job --company "<employer>" --jd <file> [--json]
-//   node plugins.local/capexempt-health/check.mjs company "<employer>" [--json]
-//   node plugins.local/capexempt-health/check.mjs pipeline [--json]      (tags every pending pipeline job)
-//   node plugins.local/capexempt-health/check.mjs opt [--json]
+//   node plugins.local/healthhire/check.mjs job --company "<employer>" --jd <file> [--json]
+//   node plugins.local/healthhire/check.mjs company "<employer>" [--json]
+//   node plugins.local/healthhire/check.mjs pipeline [--json]      (tags every pending pipeline job)
+//   node plugins.local/healthhire/check.mjs opt [--json]
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -24,10 +24,10 @@ async function settings() {
   return readSettingsBlock(text);
 }
 
-// Dependency-free reader for plugins.capexempt-health.settings (simple `key: value` lines only).
+// Dependency-free reader for plugins.healthhire.settings (simple `key: value` lines only).
 export function readSettingsBlock(text) {
   const lines = text.split('\n');
-  const start = lines.findIndex(l => /^\s*capexempt-health:\s*(#.*)?$/.test(l));
+  const start = lines.findIndex(l => /^\s*healthhire:\s*(#.*)?$/.test(l));
   if (start === -1) return {};
   const indent = lines[start].match(/^\s*/)[0].length;
   const out = {};

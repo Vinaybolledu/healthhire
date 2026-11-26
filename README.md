@@ -1,48 +1,62 @@
-# CapExempt Health
+# HealthHire
 
-**`career-ops-plugin-capexempt-health`**: the open-source job-search plugin built for **international healthcare students**.
+**The free, open-source AI job-search copilot for healthcare students and new grads.**
 
-A [career-ops](https://github.com/career-ops-hq/career-ops) plugin for **international students (F-1 / OPT) looking
-for US healthcare jobs**: health informatics, health information management, clinical research, revenue cycle,
-public health, nursing and allied health.
+Health informatics · health information management · clinical research · revenue cycle and coding ·
+public health · nursing and allied health · health IT.
+
+Generic job tools treat a hospital posting like any other job. HealthHire reads it the way a healthcare
+recruiter would: what license or certification it really needs, how much patient care it expects, the shifts,
+the pay, and, for international students, whether the employer can sponsor a visa.
 
 ## What it does
 | Feature | What you get |
 |---|---|
-| **Cap-exempt leads** | Flags universities, university-affiliated hospitals (Harvard, BU, Tufts, Dartmouth, Brown, Yale…), and nonprofit research organizations, plus postings that mention "teaching hospital" or a university affiliation. Each lead shows its evidence. It never claims an employer is *not* cap-exempt. |
-| **Healthcare job-post warnings** | Citizenship or clearance required, clinical license required, years of patient care, "no sponsorship", on-call/shifts, on-site/hybrid/remote, E-Verify, HIPAA, pay range as a yearly estimate. |
-| **Credential gaps** | Compares what a posting asks for (Epic certification, RHIT, CPC, CCRP, REDCap, SAS, SQL…) with your `cv.md`, split into required and preferred. It never adds anything to your CV. |
-| **OPT clock** | OPT end date, unemployment days left, STEM OPT reminders, from dates you enter. |
+| **Healthcare job-post check** | Flags the deal-breakers before you apply: clinical license required, years of patient care, citizenship or clearance, on-call and shift work, on-site / hybrid / remote, E-Verify, HIPAA, and the pay range as a yearly estimate. |
+| **Credential gaps** | Compares what a posting asks for (Epic certification, RHIT, RHIA, CPC, CCS, CCRP, CPHIMS, REDCap, SAS, SQL, Tableau…) with your own resume, split into required and preferred, so you know what to learn next. It never adds anything to your resume. |
+| **Employer insight** | Recognizes academic medical centers, university-affiliated hospitals and nonprofit research organizations, with the evidence for each. |
+| **For international students (F-1 / OPT)** | H-1B cap-exempt *leads* (employers that can sponsor without the lottery), "no sponsorship" warnings, and an OPT clock: your end date, unemployment days left, and STEM OPT reminders, from dates you enter. |
 
-All checks run **on your computer**. Nothing about you or your visa is sent anywhere.
+Everything runs **on your own computer**. Nothing about you, your resume or your visa is uploaded anywhere.
+No accounts, no API keys, no dependencies.
 
-## Use
+## Quick start
+HealthHire runs inside [career-ops](https://github.com/career-ops-hq/career-ops), an open-source AI job-search agent.
+Copy this folder to `plugins.local/healthhire/` in your career-ops install, enable it in `config/plugins.yml`, then:
+
 ```bash
-node plugins.local/capexempt-health/check.mjs pipeline                 # rank pending jobs by cap-exempt lead
-node plugins.local/capexempt-health/check.mjs job --company "Boston Medical Center" --jd jds/<file>.md
-node plugins.local/capexempt-health/check.mjs company "Dartmouth Health"
-node plugins.local/capexempt-health/check.mjs opt
-node --test plugins.local/capexempt-health/test/                       # 46 labelled tests
+node plugins.local/healthhire/check.mjs job --company "Boston Medical Center" --jd jds/<file>.md   # check one posting
+node plugins.local/healthhire/check.mjs company "Dartmouth Health"                               # check one employer
+node plugins.local/healthhire/check.mjs pipeline                                                 # rank your saved jobs
+node plugins.local/healthhire/check.mjs opt                                                      # OPT clock
+node --test plugins.local/healthhire/test/                                                       # 46 labelled tests
 ```
-During evaluations, the career-ops agent follows `skill.md` and adds these results to its work-authorization section.
-Works well alongside the bundled `h1b-sponsor` plugin (Department of Labor filing history).
+During evaluations, the agent follows `skill.md` and adds these results to its report.
 
 ## Settings
-Put your OPT dates in `config/plugins.yml` (see `skill.md` → Settings).
+OPT dates are optional; add them in `config/plugins.yml` if you are on F-1 / OPT (see `skill.md` → Settings).
 
 ## Important
-This plugin finds **leads, not legal answers**. H-1B cap-exemption is decided per employer and position. Always ask
-HR, *"Is this position H-1B cap-exempt?"*, and confirm visa questions with your DSO or an immigration attorney.
-
-## License
-MIT
+HealthHire gives you **leads, not legal answers**. Visa sponsorship and H-1B cap-exemption are decided per employer
+and position. Ask HR, *"Is this position H-1B cap-exempt?"*, and confirm visa questions with your DSO or an
+immigration attorney.
 
 ## How it compares
-Other tools help with visas in general: [us-career-agent](https://github.com/job2-ai/us-career-agent) (US visa filter for career-ops),
-[h1b-finder](https://github.com/AYK175/h1b-finder) (cap-exempt ranking for AI/ML/data science roles),
-and paid cap-exempt job lists. **CapExempt Health focuses on healthcare**: hospitals, academic medical centers,
-health centers, clinical research and health IT, with healthcare credentials (Epic, RHIT, CPC, CCRP, REDCap…) and the OPT clock.
+General job agents don't know healthcare credentials or shift work. Visa tools such as
+[us-career-agent](https://github.com/job2-ai/us-career-agent), [h1b-finder](https://github.com/AYK175/h1b-finder)
+and paid sponsor lists cover visas only, mostly for tech roles. **HealthHire is built for healthcare**: hospitals,
+academic medical centers, health centers, clinical research and health IT.
+
+## Roadmap
+More health systems and research organizations, nursing and allied-health license rules by state,
+residency and fellowship-style programs, and a resume keyword check for healthcare roles. Ideas welcome.
+
+## Contributing
+Issues and pull requests are welcome, especially hospitals and research organizations for `lib/employers.mjs`
+and new credentials for `lib/credentials.mjs`.
 
 ## Author
 Built by Vinay Prasad Bolledu, MS Health Informatics (New England College, 2026).
-Issues and pull requests welcome, especially more academic medical centers and research organizations for `lib/employers.mjs`.
+
+## License
+MIT

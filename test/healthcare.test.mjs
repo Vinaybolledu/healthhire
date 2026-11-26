@@ -1,4 +1,4 @@
-// Labelled tests for capexempt-health. Run: node --test plugins.local/capexempt-health/test/
+// Labelled tests for healthhire. Run: node --test plugins.local/healthhire/test/
 import { strict as assert } from 'node:assert';
 
 // Tiny runner (registry plugins may not import node:test).
@@ -115,5 +115,5 @@ let failed = 0;
 for (const [name, fn] of TESTS) {
   try { fn(); } catch (e) { failed++; console.error(`✗ ${name}\n  ${e.message.split('\n')[0]}`); }
 }
-console.log(`capexempt-health tests: ${TESTS.length - failed} passed, ${failed} failed`);
+console.log(`healthhire tests: ${TESTS.length - failed} passed, ${failed} failed`);
 if (failed) process.exit(1);
