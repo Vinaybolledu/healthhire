@@ -91,6 +91,9 @@ test('signals: pay range, hourly and yearly', () => {
 
 test('signals: years of experience', () => {
   assert.equal(scanSignals('Requires 3-5 years of relevant experience.').minYearsAsked, 3);
+  assert.equal(scanSignals('A minimum of 4 years of hands-on data analysis experience.').minYearsAsked, 4);
+  assert.equal(scanSignals('2 years of Epic build experience preferred').minYearsAsked, 2);
+  assert.equal(scanSignals('Founded 25 years ago. Experience a great culture.').minYearsAsked, null);
 });
 
 test('credentials: required vs preferred vs have', () => {

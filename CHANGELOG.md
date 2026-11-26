@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.2 (2026-11-26)
+- Experience check now catches phrasings like "4 years of hands-on data analysis experience".
+
 ## 0.3.1 (2026-11-26)
 - Fit score: level-I titles such as "Clinical Research Data Manager I" now count as entry level, not senior.
 
