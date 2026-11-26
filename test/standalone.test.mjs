@@ -68,6 +68,8 @@ test('fit: senior titles score lower than entry-level ones', () => {
   const b = analyzeJob({ company: 'X', title: 'EMR Analyst II', text: '' });
   const c = analyzeJob({ company: 'X', title: 'Senior Data Analyst', text: '' });
   assert.ok(a.fit.score > b.fit.score && b.fit.score > c.fit.score, [a, b, c].map(r => r.fit.score).join(' '));
+  assert.ok(analyzeJob({ company: 'X', title: 'Clinical Research Data Manager I', text: '' }).fit.reasons.some(r => /entry/.test(r)));
+  assert.ok(analyzeJob({ company: 'X', title: 'Practice Manager', text: '' }).fit.reasons.some(r => /senior/.test(r)));
   assert.equal(analyzeJob({ company: 'X', title: 'Research Assistant', text: '' }).fit.reasons.some(r => /entry/.test(r)), true);
 });
 

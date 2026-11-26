@@ -1,7 +1,7 @@
 {
   "id": "healthhire",
   "name": "HealthHire",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "apiVersion": 1,
   "description": "HealthHire: job-search copilot for healthcare students and new grads. Healthcare job-post checks, credential gaps, employer insight, plus H-1B cap-exempt leads and an OPT clock for international students; all computed locally",
   "hooks": [

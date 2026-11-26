@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.3.1 (2026-11-26)
+- Fit score: level-I titles such as "Clinical Research Data Manager I" now count as entry level, not senior.
+
 ## 0.3.0 (2026-11-26)
 - **Standalone:** new `healthhire` command; no other tools needed. Install with `npm install -g github:Vinaybolledu/healthhire`.
 - `setup` saves your resume path and optional OPT details to `~/.healthhire/config.json`.
